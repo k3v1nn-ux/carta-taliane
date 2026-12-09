@@ -65,7 +65,7 @@ footer{margin-top:auto;padding:18px;color:var(--rose);opacity:.6;font-size:13px;
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
-<audio id="bgm" src="musica.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+<audio id="bgm" src="musica.mp3" loop preload="auto" playsinline></audio>
 <main id="m">
   <h1 class="hi">Para Taliane, com amor</h1>
   <p class="sub">Tem uma carta aqui só pra você.</p>
@@ -101,8 +101,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let rate=900,timer;
 const bgm=document.getElementById('bgm');let started=false;
 function fadeIn(){let v=0;bgm.volume=0;const i=setInterval(()=>{v=Math.min(.55,v+.02);bgm.volume=v;if(v>=.55)clearInterval(i)},120)}
-function startMusic(){if(started)return;bgm.volume=0;const p=bgm.play();if(p&&p.then)p.then(()=>{started=true;fadeIn();['pointerdown','pointerup','touchstart','touchend','keydown','scroll','click'].forEach(e=>removeEventListener(e,startMusic,true))}).catch(()=>{})}
-['pointerdown','pointerup','touchstart','touchend','keydown','scroll','click'].forEach(e=>addEventListener(e,startMusic,true));
+function startMusic(){if(started)return;bgm.volume=0;const p=bgm.play();if(p&&p.then)p.then(()=>{started=true;fadeIn();['pointerdown','touchstart','keydown','scroll','click'].forEach(e=>removeEventListener(e,startMusic,true))}).catch(()=>{})}
+['pointerdown','touchstart','keydown','scroll','click'].forEach(e=>addEventListener(e,startMusic,true));
 startMusic();
 document.addEventListener('visibilitychange',()=>{if(started){document.hidden?bgm.pause():bgm.play().catch(()=>{})}});
 function drop(){
